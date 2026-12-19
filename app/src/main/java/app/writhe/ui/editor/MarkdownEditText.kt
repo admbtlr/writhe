@@ -88,7 +88,7 @@ class MarkdownEditText(context: Context) : EditText(context) {
         imeOptions = EditorInfo.IME_FLAG_NO_EXTRACT_UI or EditorInfo.IME_FLAG_NO_FULLSCREEN
         isSingleLine = false
         setHorizontallyScrolling(false)
-        isVerticalScrollBarEnabled = true
+        isVerticalScrollBarEnabled = false // EditorScrollView scrolls
         hyphenationFrequency = Layout.HYPHENATION_FREQUENCY_NONE
         hint = "Start writing…"
         val d = resources.displayMetrics.density

@@ -83,6 +83,7 @@ fun EditorScreen(vm: AppViewModel, settings: Settings) {
             onSelection = { vm.selection = it }
         }
     }
+    val scroller = remember { EditorScrollView(context, editText) }
     val typeface = remember(settings.font) { editorTypeface(context, settings.font) }
     val editorColors = remember(colors) { colors.forEditor() }
 
@@ -149,9 +150,10 @@ fun EditorScreen(vm: AppViewModel, settings: Settings) {
         ) {
             Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
                 AndroidView(
-                    factory = { editText },
+                    factory = { scroller },
                     modifier = Modifier.fillMaxHeight().widthIn(max = 720.dp).fillMaxWidth(),
-                    update = { view ->
+                    update = { host ->
+                        val view = host.editor
                         view.applyStyle(editorColors, typeface, settings.textSize, settings.lineSpacing)
                         view.focusMode = settings.focusMode
                     },
