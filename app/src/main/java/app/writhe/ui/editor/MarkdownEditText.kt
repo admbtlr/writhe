@@ -92,8 +92,9 @@ class MarkdownEditText(context: Context) : EditText(context) {
         hyphenationFrequency = Layout.HYPHENATION_FREQUENCY_NONE
         hint = "Start writing…"
         val d = resources.displayMetrics.density
-        // Generous bottom padding so the last line can be scrolled up away from the keyboard.
-        setPadding((22 * d).toInt(), (8 * d).toInt(), (22 * d).toInt(), (240 * d).toInt())
+        // Keep the bottom padding small: an EditText never draws text in its padding, so a
+        // large value leaves a permanent blank band above the keyboard.
+        setPadding((22 * d).toInt(), (8 * d).toInt(), (22 * d).toInt(), (16 * d).toInt())
         addTextChangedListener(watcher)
     }
 
